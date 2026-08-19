@@ -1,0 +1,1 @@
+devops-mcp 1.7.0 — [Repository](https://github.com/ryanmichaeljames/devops-mcp) · [PyPI](https://pypi.org/project/devops-mcp/) · [Issues](https://github.com/ryanmichaeljames/devops-mcp/issues) · [Changelog](https://github.com/ryanmichaeljames/devops-mcp/blob/main/CHANGELOG.md) · [MIT](https://github.com/ryanmichaeljames/devops-mcp/blob/main/LICENSE)
