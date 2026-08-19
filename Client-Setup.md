@@ -1,4 +1,4 @@
-Every client launches the same stdio process. Only the JSON wrapper differs: VS Code uses `servers` with an explicit `"type": "stdio"`; Claude and Cursor use `mcpServers`.
+Every client launches the same stdio process. Only the JSON wrapper differs: Claude and Cursor use `mcpServers`; VS Code uses `servers` with an explicit `"type": "stdio"`.
 
 Add environment variables in the `env` block — the server reads no `.env` file and accepts no CLI flags. Start with `AZDO_ORGANIZATION` and `AZDO_PROJECT` only, so the agent does not have to name them on every call; add the write and delete gates from [[Safety-and-Permissions]] once it works.
 
@@ -6,9 +6,9 @@ Add environment variables in the `env` block — the server reads no `.env` file
 
 | Client | File |
 |---|---|
-| Claude Desktop (macOS) | `~/Library/Application Support/Claude/claude_desktop_config.json` |
-| Claude Desktop (Windows) | `%APPDATA%\Claude\claude_desktop_config.json` |
 | Claude Code | `.mcp.json` in the project root (project scope), or `~/.claude.json` for the default local scope |
+| Claude Desktop (Windows) | `%APPDATA%\Claude\claude_desktop_config.json` |
+| Claude Desktop (macOS) | `~/Library/Application Support/Claude/claude_desktop_config.json` |
 | VS Code / GitHub Copilot | `.vscode/mcp.json` in the workspace root; for a user-level entry run **MCP: Open User Configuration** from the Command Palette |
 | Cursor | `.cursor/mcp.json` in the project root, or `~/.cursor/mcp.json` for all projects |
 
@@ -16,7 +16,7 @@ Restart the client (or restart the server from its MCP panel) after editing. The
 
 **Note:** the project's own `.vscode/mcp.json` is gitignored, because a client config can hold a tenant id, a client id and a client secret. Keep your own out of source control for the same reason.
 
-## Claude Desktop, Claude Code, Cursor
+## Claude Code, Claude Desktop, Cursor
 
 ```json
 {

@@ -21,6 +21,8 @@ On Windows, the server also probes `C:\Program Files\Microsoft SDKs\Azure\CLI2\w
 3. Under `interactive` a browser window opens for sign-in and MFA. Under `default` or `azure_cli` the existing session is used silently. Under `client_secret` the secret is exchanged for a token.
 4. The token is cached in the process and the tool call proceeds.
 
+Under `interactive`, Entra redirects the browser back to a loopback port (`http://localhost:8400` upwards) that the server is listening on. That page is served by the server itself: it confirms the sign-in, or names the Entra error if one came back instead of a code. Close it — the token is already held by the server. The authorization code in the URL is never displayed.
+
 Credential acquisition is bounded by `AZDO_AUTH_TIMEOUT_SECONDS` (default 30). A browser sign-in with MFA regularly takes longer than that, so raise it to `120` if the first call fails with a timeout and a retry succeeds. The timeout releases the per-scope lock, so a slow sign-in does not serialise every other pending call behind it.
 
 Silent refresh talks to `login.microsoftonline.com`. On a network that blocks it, the first call after a token expires fails as an auth error even though nothing about your configuration changed.
